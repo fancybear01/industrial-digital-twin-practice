@@ -9,6 +9,9 @@
 *.tmp
 *.log
 *.db
+*.class
+.venv/
+.vscode/settings.json
 
 .vs/
 .idea/
