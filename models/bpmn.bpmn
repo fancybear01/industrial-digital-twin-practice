@@ -364,7 +364,7 @@
         <di:waypoint x="1120" y="500"/>
         <di:waypoint x="1120" y="525"/>
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1075" y="480" width="25" height="22"/>
+          <dc:Bounds x="1080" y="470" width="25" height="22"/>
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_Notify_di" bpmnElement="Flow_Notify">
@@ -415,7 +415,7 @@
         <di:waypoint x="153" y="110"/>
         <di:waypoint x="153" y="432"/>
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="95" y="150" width="110" height="36"/>
+          <dc:Bounds x="175" y="150" width="110" height="36"/>
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="MessageFlow_Request_di" bpmnElement="MessageFlow_Request">

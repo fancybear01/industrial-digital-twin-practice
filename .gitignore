@@ -3,6 +3,8 @@
 /output/
 /delivery/
 /vcs/git_log.txt
+/journal.json
+/src/journal.json
 
 ~$*
 *.zip
