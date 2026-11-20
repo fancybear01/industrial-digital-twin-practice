@@ -1,5 +1,4 @@
 /tmp/
-/build/
 /output/
 /delivery/
 /vcs/git_log.txt
@@ -12,6 +11,10 @@
 *.log
 *.db
 *.class
+target/
+build/
+out/
+/src/java/journal.json
 .venv/
 .vscode/settings.json
 
