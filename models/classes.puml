@@ -1,0 +1,159 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Times New Roman"
+skinparam classAttributeIconSize 0
+skinparam nodesep 48
+skinparam ranksep 42
+skinparam linetype polyline
+hide circle
+hide empty members
+
+class Conveyor {
+    - id : BigInteger
+    - designation : String
+    + getId() : BigInteger
+    + getDesignation() : String
+}
+class ParameterType {
+    - id : BigInteger
+    - code : String
+    - name : String
+    - unit : String
+    + getId() : BigInteger
+    + getCode() : String
+    + getName() : String
+    + getUnit() : String
+}
+class ControlledParameter {
+    - id : BigInteger
+    - conveyorId : BigInteger
+    - parameterId : BigInteger
+    - lowerBound : Number
+    - upperBound : Number
+    + getId() : BigInteger
+    + getConveyorId() : BigInteger
+    + getParameterId() : BigInteger
+    + getLowerBound() : Number
+    + getUpperBound() : Number
+}
+class Observation {
+    - id : BigInteger
+    - conveyorId : BigInteger
+    - observedAt : String
+    - readings : List<Reading>
+    + getId() : BigInteger
+    + getConveyorId() : BigInteger
+    + getObservedAt() : String
+    + getReadings() : List<Reading>
+}
+class Reading {
+    - id : BigInteger
+    - observationId : BigInteger
+    - controlId : BigInteger
+    - value : Number
+    + getId() : BigInteger
+    + getObservationId() : BigInteger
+    + getControlId() : BigInteger
+    + getValue() : Number
+}
+class Deviation {
+    - id : long
+    - readingId : BigInteger
+    - boundSide : String
+    + getId() : long
+    + getReadingId() : BigInteger
+    + getBoundSide() : String
+}
+class MonitoringData {
+    - conveyor : Conveyor
+    - parameters : Map<BigInteger, ParameterType>
+    - controls : Map<BigInteger, ControlledParameter>
+    - observations : List<Observation>
+    + getConveyor() : Conveyor
+    + getParameters() : Collection<ParameterType>
+    + getControls() : Collection<ControlledParameter>
+    + getObservations() : List<Observation>
+    + findParameter(id : BigInteger) : ParameterType
+    + findControl(id : BigInteger) : ControlledParameter
+}
+class ObservationValidator {
+    + validate(data : MonitoringData) : Result
+    - validateCatalog(data : MonitoringData) : void
+    - validateReadings(obs : Observation, data : MonitoringData) : List<String>
+    - validTime(value : String) : boolean
+}
+class "ObservationValidator.Result" as Result {
+    - accepted : List<Observation>
+    - errors : List<String>
+    + getAccepted() : List<Observation>
+    + getErrors() : List<String>
+}
+class JournalEntry {
+    - observation : Observation
+    - conveyor : Conveyor
+    - deviations : List<Deviation>
+    + getObservation() : Observation
+    + getConveyor() : Conveyor
+    + getDeviations() : List<Deviation>
+    + getStatus() : String
+}
+class JournalBuilder {
+    - rules : List<DeviationRule>
+    + build(accepted : List<Observation>, data : MonitoringData) : List<JournalEntry>
+    - detectDeviations(obs : Observation, data : MonitoringData, nextId : long) : List<Deviation>
+}
+interface DeviationRule {
+    + check(reading : Reading, parameter : ControlledParameter, nextId : long) : Optional<Deviation>
+}
+abstract class BoundaryRule {
+    - side : String
+    + check(reading : Reading, parameter : ControlledParameter, nextId : long) : Optional<Deviation>
+    # {abstract} isViolated(value : Number, parameter : ControlledParameter) : boolean
+}
+class LowerBoundaryRule {
+    # isViolated(value : Number, parameter : ControlledParameter) : boolean
+}
+class UpperBoundaryRule {
+    # isViolated(value : Number, parameter : ControlledParameter) : boolean
+}
+class JsonFiles {
+    - mapper : ObjectMapper
+    + read(path : Path) : MonitoringData
+    + write(path : Path, data : MonitoringData, validation : Result, journal : List<JournalEntry>) : void
+}
+class Main {
+    + {static} main(args : String[]) : void
+    - {static} run(args : String[], out : PrintStream, err : PrintStream) : int
+}
+class Numbers <<служебный>> {
+    - {static} DISPLAY_PRECISION : MathContext
+    ~ {static} isFinite(value : Number) : boolean
+    ~ {static} compare(left : Number, right : Number) : int
+    ~ {static} display(value : Number) : String
+}
+
+Conveyor "1" <-right- "0..*" ControlledParameter
+ControlledParameter "0..*" -right-> "1" ParameterType
+Conveyor "1" <-down- "0..*" Observation
+Observation "1" *-right- "0..*" Reading : readings
+Reading "0..*" -up-> "1" ControlledParameter
+Reading "1" <-right- "0..1" Deviation
+JournalEntry "0..*" -up-> "1" Observation
+JournalEntry "1" o-right- "0..*" Deviation
+MonitoringData "1" o-down- "0..*" Observation
+ObservationValidator ..> MonitoringData
+ObservationValidator ..> Result : создаёт
+Main ..> JsonFiles
+Main ..> JournalBuilder
+Main ..> ObservationValidator
+JsonFiles ..> MonitoringData : создаёт
+JournalBuilder ..> JournalEntry : создаёт
+JournalBuilder "0..*" o-down- "0..*" DeviationRule : rules
+DeviationRule <|.. BoundaryRule
+BoundaryRule <|-- LowerBoundaryRule
+BoundaryRule <|-- UpperBoundaryRule
+BoundaryRule ..> Deviation : создаёт
+LowerBoundaryRule ..> Numbers
+UpperBoundaryRule ..> Numbers
+@enduml

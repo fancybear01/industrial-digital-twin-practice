@@ -1,0 +1,151 @@
+{
+  "conveyor": {
+    "conveyor_id": 1,
+    "designation": "ЛК-01"
+  },
+  "parameters": [
+    {
+      "parameter_id": 1,
+      "code": "temperature",
+      "name": "Температура двигателя",
+      "unit": "°C"
+    },
+    {
+      "parameter_id": 2,
+      "code": "load",
+      "name": "Нагрузка электропривода",
+      "unit": "%"
+    },
+    {
+      "parameter_id": 3,
+      "code": "speed",
+      "name": "Скорость ленты",
+      "unit": "м/с"
+    }
+  ],
+  "controlled_parameters": [
+    {
+      "control_id": 1,
+      "conveyor_id": 1,
+      "parameter_id": 1,
+      "lower_bound": 0,
+      "upper_bound": 80
+    },
+    {
+      "control_id": 2,
+      "conveyor_id": 1,
+      "parameter_id": 2,
+      "lower_bound": 0,
+      "upper_bound": 90
+    },
+    {
+      "control_id": 3,
+      "conveyor_id": 1,
+      "parameter_id": 3,
+      "lower_bound": 0.5,
+      "upper_bound": 2
+    }
+  ],
+  "observations": [
+    {
+      "observation_id": 3,
+      "conveyor_id": 1,
+      "observed_at": "2026-10-23T10:00:00",
+      "readings": [
+        {
+          "reading_id": 7,
+          "observation_id": 3,
+          "control_id": 1,
+          "value": -1
+        },
+        {
+          "reading_id": 8,
+          "observation_id": 3,
+          "control_id": 2,
+          "value": 91
+        },
+        {
+          "reading_id": 9,
+          "observation_id": 3,
+          "control_id": 3,
+          "value": 0.49
+        }
+      ]
+    },
+    {
+      "observation_id": 1,
+      "conveyor_id": 1,
+      "observed_at": "2026-10-23T10:00:00",
+      "readings": [
+        {
+          "reading_id": 1,
+          "observation_id": 1,
+          "control_id": 1,
+          "value": 0
+        },
+        {
+          "reading_id": 2,
+          "observation_id": 1,
+          "control_id": 2,
+          "value": 0
+        },
+        {
+          "reading_id": 3,
+          "observation_id": 1,
+          "control_id": 3,
+          "value": 0.5
+        }
+      ]
+    },
+    {
+      "observation_id": 2,
+      "conveyor_id": 1,
+      "observed_at": "2026-10-23T10:00:00",
+      "readings": [
+        {
+          "reading_id": 4,
+          "observation_id": 2,
+          "control_id": 1,
+          "value": 80
+        },
+        {
+          "reading_id": 5,
+          "observation_id": 2,
+          "control_id": 2,
+          "value": 90
+        },
+        {
+          "reading_id": 6,
+          "observation_id": 2,
+          "control_id": 3,
+          "value": 2
+        }
+      ]
+    },
+    {
+      "observation_id": 4,
+      "conveyor_id": 1,
+      "observed_at": "2026-10-23T10:05:00",
+      "readings": [
+        {
+          "reading_id": 10,
+          "observation_id": 4,
+          "control_id": 1,
+          "value": 60
+        },
+        {
+          "reading_id": 11,
+          "observation_id": 4,
+          "control_id": 2,
+          "value": 65
+        },
+        {
+          "reading_id": 12,
+          "observation_id": 4,
+          "control_id": 3,
+          "value": 1.5
+        }
+      ]
+    }
+  ]
+}
