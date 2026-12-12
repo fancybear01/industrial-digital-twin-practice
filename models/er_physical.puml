@@ -1,0 +1,81 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Times New Roman"
+skinparam nodesep 35
+skinparam ranksep 37
+skinparam linetype ortho
+hide circle
+hide empty members
+
+entity conveyor {
+    conveyor_id : INTEGER [PK]
+    --
+    designation : TEXT [NN, UQ]
+}
+
+entity parameter_type {
+    parameter_id : INTEGER [PK]
+    --
+    code : TEXT [NN, UQ]
+    name : TEXT [NN]
+    unit : TEXT [NN]
+}
+
+entity controlled_parameter {
+    control_id : INTEGER [PK]
+    --
+    conveyor_id : INTEGER [NN, FK]
+    parameter_id : INTEGER [NN, FK]
+    lower_bound : REAL [NN]
+    upper_bound : REAL [NN]
+    --
+    UQ (conveyor_id, parameter_id)
+    CHECK (lower_bound <= upper_bound)
+    INDEX (parameter_id)
+}
+
+entity observation {
+    observation_id : INTEGER [PK]
+    --
+    conveyor_id : INTEGER [NN, FK]
+    observed_at : TEXT [NN]
+    --
+    CHECK (дата и время до секунд)
+    INDEX (conveyor_id, observed_at, observation_id)
+}
+
+entity reading {
+    reading_id : INTEGER [PK]
+    --
+    observation_id : INTEGER [NN, FK]
+    control_id : INTEGER [NN, FK]
+    value : REAL [NN]
+    --
+    UQ (observation_id, control_id)
+    INDEX (control_id)
+}
+
+entity deviation {
+    deviation_id : INTEGER [PK]
+    --
+    reading_id : INTEGER [NN, FK, UQ]
+    bound_side : TEXT [NN]
+    --
+    CHECK (bound_side IN ('lower', 'upper'))
+}
+
+parameter_type ||-down-o{ controlled_parameter
+conveyor ||-right-o{ controlled_parameter
+conveyor ||-down-o{ observation
+controlled_parameter ||-down-o{ reading
+observation ||-right-o{ reading
+reading ||-right-o| deviation
+
+legend bottom
+PK — первичный ключ, FK — внешний ключ, NN — NOT NULL, UQ — UNIQUE.
+Удаление наблюдения каскадно удаляет показания и отклонения.
+Для остальных внешних ключей действует RESTRICT.
+Для показания наблюдение и настройка параметра принадлежат одному конвейеру.
+endlegend
+@enduml
